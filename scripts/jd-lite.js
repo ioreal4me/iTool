@@ -1,10 +1,8 @@
-// JD-lite.js — 京东去广告脚本（测试版）
-// 1. 去开屏广告；
-// 2. 去消息页、我的页下面的推荐信息流；
-// 3. 去首页右上角轮播和下拉二楼；
-// 4. 逛页留「关注」分栏，删关注以外的分栏；
-// 5. 去小红点、气泡和浮标。
-// 6. 搜索精简。
+// jd-lite.js — 京东去广告脚本
+// 去开屏广告，去消息页和我的页下面的推荐信息流。
+// 去首页右上角轮播和下拉二楼。
+// 逛页留「关注」分栏，删关注以外的分栏。
+// 去小红点、气泡和浮标，搜索精简。
 function jdLite() {
 const url = ($request && $request.url) || "";
 if (typeof $response === "undefined") return $done({});
@@ -35,6 +33,11 @@ queryWechatDomainActivity_jsf: shareBubble // 商品页分享气泡
 const handler = (Object.prototype.hasOwnProperty.call(H, fid) && H[fid]) ||
 (/^queryMessages/.test(fid)? queryMessages: null); // 消息页推广红点
 if (!handler) return $done({});
+// basicConfig 约 750 KB，不整包解析，只改要改的小段。
+if (fid === "basicConfig") {
+const out = patchBasicConfig(body);
+return $done(out === body? {}: { body: out});
+}
 if (fid === "queryWechatDomainActivity_jsf" &&!/bubbleTextContent/.test(body)) return $done({});
 if (fid === "hotSearchTerms" && !/"rankName"/.test(body)) return $done({});
 const c = body.charAt(0) === "{"? "{": body.trimStart().charAt(0);
@@ -95,6 +98,67 @@ if (d.JDXView && d.JDXView.TejiaTabTip && d.JDXView.TejiaTabTip.config) d.JDXVie
 if (d.JDXView && d.JDXView.xviewLaunchReqOptA2) d.JDXView.xviewLaunchReqOptA2.close = 1;
 if (d.JDCronet) del(d.JDCronet, ["enc_switch", "enc_businessTask"]);
 return true;
+}
+
+// 从原文里取出 data 下某个模块的那一小段，改完拼回。
+function sectionRange(text, at) {
+const start = text.indexOf("{", at);
+if (start < 0) return null;
+let i = start + 1, depth = 1, inStr = false;
+for (; i < text.length && depth; i++) {
+const ch = text.charCodeAt(i);
+if (inStr) { if (ch === 92) i++; else if (ch === 34) inStr = false;}
+else if (ch === 34) inStr = true;
+else if (ch === 123) depth++;
+else if (ch === 125) depth--;
+}
+return depth? null: [start, i];
+}
+function patchBasicConfig(text) {
+const ds = text.indexOf('"data":{');
+if (ds < 0) return wholeBasicConfig(text);
+let de = -1;
+for (const tail of ['},"traceId":', '},"configs":{', '},"metadata":{']) {
+const p = text.indexOf(tail, ds);
+if (p > ds && (de < 0 || p < de)) de = p + 1;
+}
+if (de < 0) return wholeBasicConfig(text);
+const re = /"(JDHttpToolKit|JDFoundationConfig|JDReact|JDCart|JDSearch|JDUniformRecommend|JDMyJd|JDMessage|JDXView|JDCronet)":\{/g;
+re.lastIndex = ds;
+const found = [];
+const seen = {};
+let m;
+while ((m = re.exec(text)) && m.index < de) {
+const k = m[1];
+if (seen[k]) return wholeBasicConfig(text);
+seen[k] = true;
+const r = sectionRange(text, m.index + m[0].length - 1);
+if (!r || r[1] > de) return wholeBasicConfig(text);
+let sub;
+try { sub = JSON.parse(text.slice(r[0], r[1]));} catch (_) { return wholeBasicConfig(text);}
+found.push({ k, r, sub, before: JSON.stringify(sub)});
+}
+if (!found.length) return text;
+for (let a = 1; a < found.length; a++) for (let b = 0; b < a; b++) {
+if (found[a].r[0] < found[b].r[1] && found[b].r[0] < found[a].r[1]) return wholeBasicConfig(text);
+}
+const d = {};
+for (const f of found) d[f.k] = f.sub;
+basicConfig({ data: d});
+found.sort((x, y) => y.r[0] - x.r[0]);
+let out = text, changed = false;
+for (const f of found) {
+const now = JSON.stringify(d[f.k]);
+if (now === f.before) continue;
+out = out.slice(0, f.r[0]) + now + out.slice(f.r[1]);
+changed = true;
+}
+return changed? out: text;
+}
+function wholeBasicConfig(text) {
+let obj;
+try { obj = JSON.parse(text);} catch (_) { return text;}
+return obj && typeof obj === "object" && basicConfig(obj)? JSON.stringify(obj): text;
 }
 
 // 清除：images、data。
