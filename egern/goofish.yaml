@@ -93,7 +93,7 @@ body_rewrites:
   # ciallo~
   - response_jq:
       match: '^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/'
-      filter: '.data.container.sections = (.data.container.sections | map(select(.index == "0" or .index == "1" or .index == "3"))) | del(.data.container.sections[0].item.level) | .data.ability = []'
+      filter: '.data.container.sections = (.data.container.sections | map(select(.index == "0" or .index == "1" or .index == "3"))) | del(.data.container.sections[0].item.level.exContent.ipList) | .data.container.sections[0].item.level.exContent.image = "" | .data.ability = []'
   - response_jq:
       match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.home\.circle\.list/'
       filter: '.data.circleList = (.data.circleList | map(select(.circleId == "1" or .circleId == "2"))) | .data.headList = (.data.headList | map(select(.bizCode == "main" or .bizCode == "recycle"))) | .data.next.headList = (.data.next.headList | map(select(.bizCode == "main" or .bizCode == "recycle"))) | .data.headList = (.data.headList | map(if .bizCode == "recycle" then .showInfo.rightTagImage = {} else . end)) | .data.next.headList = (.data.next.headList | map(if .bizCode == "recycle" then .showInfo.rightTagImage = {} else . end))'
