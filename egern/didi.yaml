@@ -1,5 +1,5 @@
 name: 滴滴
-description: 滴滴app净化
+description: 过滤滴滴广告，精简部分页面。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/DiDi.png
 dns: {}
 rules:
