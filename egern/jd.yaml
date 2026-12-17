@@ -1,25 +1,12 @@
-# 上游作者：Hey-sayiwanna
 name: 京东
 description: 过滤京东广告，精简部分页面，商品详情页嵌入历史价格表。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/jd.png
 
 rules:
-  # ── 私有加密通道 ──
   - and:
       match:
         - domain:
-            match: api.m.jd.com          # 京东核心 API 网关（主接口都在这）
-        - dest_port:
-            match: "443"
-        - not:
-            match:
-              protocol:
-                match: https             # 不是 HTTPS 的才是私有通道，拒绝它
-      policy: REJECT-NO-DROP
-  - and:
-      match:
-        - domain:
-            match: beta-api.m.jd.com     # 京东核心 API 网关（beta 备用网关）
+            match: api.m.jd.com
         - dest_port:
             match: "443"
         - not:
@@ -27,229 +14,219 @@ rules:
               protocol:
                 match: https
       policy: REJECT-NO-DROP
-
-  # ── QUIC ──
+  - and:
+      match:
+        - domain:
+            match: beta-api.m.jd.com
+        - dest_port:
+            match: "443"
+        - not:
+            match:
+              protocol:
+                match: https
+      policy: REJECT-NO-DROP
   - and:
       match:
         - domain_suffix:
-            match: jd.com                # 京东主域名（含所有子域）
+            match: jd.com
         - protocol:
             match: quic
       policy: REJECT-NO-DROP
   - and:
       match:
         - domain_suffix:
-            match: jddj.com              # 京东到家 / 秒送域名
+            match: jddj.com
         - protocol:
             match: quic
       policy: REJECT-NO-DROP
   - and:
       match:
         - domain_suffix:
-            match: 360buyimg.com         # 京东图片 / 素材 CDN
+            match: 360buyimg.com
         - protocol:
             match: quic
       policy: REJECT-NO-DROP
   - and:
       match:
         - domain_suffix:
-            match: 360buy.com            # 京东关联域名
+            match: 360buy.com
         - protocol:
             match: quic
       policy: REJECT-NO-DROP
   - and:
       match:
         - domain_suffix:
-            match: 3.cn                  # 京东短域名（广告域名 ad.3.cn 也在下面）
+            match: 3.cn
         - protocol:
             match: quic
       policy: REJECT-NO-DROP
   - and:
       match:
         - domain_suffix:
-            match: jdcloud.com           # 京东云域名
+            match: jdcloud.com
         - protocol:
             match: quic
       policy: REJECT-NO-DROP
-
-  # ── HTTPDNS ──
   - domain:
-      match: dns.jd.com                  # 京东 HTTPDNS 服务域名
+      match: dns.jd.com
       policy: REJECT-NO-DROP
   - domain:
-      match: httpdns.jdcloud.com         # 京东云 HTTPDNS 服务域名
+      match: httpdns.jdcloud.com
       policy: REJECT-NO-DROP
   - ip_cidr:
-      match: 101.124.19.122/32           # 京东 HTTPDNS 服务器 IP
-      policy: REJECT-NO-DROP
-      no_resolve: true
-  - ip_cidr:
-      match: 103.224.222.208/32          # 京东 HTTPDNS 服务器 IP
+      match: 101.124.19.122/32
       policy: REJECT-NO-DROP
       no_resolve: true
   - ip_cidr:
-      match: 106.39.206.21/32            # 京东 HTTPDNS 服务器 IP（106.39.206 段）
+      match: 103.224.222.208/32
       policy: REJECT-NO-DROP
       no_resolve: true
   - ip_cidr:
-      match: 106.39.206.25/32            # 京东 HTTPDNS 服务器 IP（106.39.206 段）
+      match: 106.39.206.21/32
       policy: REJECT-NO-DROP
       no_resolve: true
   - ip_cidr:
-      match: 106.39.206.70/32            # 京东 HTTPDNS 服务器 IP（106.39.206 段）
+      match: 106.39.206.25/32
+      policy: REJECT-NO-DROP
+      no_resolve: true
+  - ip_cidr:
+      match: 106.39.206.70/32
       policy: REJECT-NO-DROP
       no_resolve: true
   - ip_cidr6:
-      match: "2402:db40:5100:1011::5/128"  # 京东 HTTPDNS 服务器 IPv6
+      match: 2402:db40:5100:1011::5/128
       policy: REJECT-NO-DROP
       no_resolve: true
   - url_regex:
-      match: '^https?://dns\.jd\.com/'   # HTTPDNS 的 HTTP 查询地址，再拦一层
+      match: '^https?://dns\.jd\.com/'
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: jddebug.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: jzt.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: img-x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: c-nfa.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: cm.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: ad.3.cn
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: bdsp.x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: bdsp-x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: dsp-x.jd.com
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: jd.c-ptsp.com.cn
+      policy: REJECT-NO-DROP
+  - domain_suffix:
+      match: janapi.jd.com
       policy: REJECT-NO-DROP
 
-  # ── 广告 / 追踪域名 ──
-  - domain_suffix:
-      match: jddebug.com                 # 京东调试探测域名（随机子域）
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: jzt.jd.com                  # 京准通，京东广告投放平台
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: img-x.jd.com                # 广告图片 / 素材域名
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: c-nfa.jd.com                # 广告 / 商业追踪域名
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: cm.jd.com                   # 广告 / 营销追踪域名
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: ad.3.cn                     # 广告投放域名
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: bdsp.x.jd.com               # DSP 广告投放平台
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: bdsp-x.jd.com               # DSP 广告投放平台
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: dsp-x.jd.com                # DSP 广告投放平台
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: jd.c-ptsp.com.cn            # 广告追踪域名
-      policy: REJECT-NO-DROP
-  - domain_suffix:
-      match: janapi.jd.com               # 京东广告接口域名
-      policy: REJECT-NO-DROP
-
-# ── 请求头改写 ──
 header_rewrites:
   - delete:
       match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
-      name: j-e-c                        # 响应加密协商头
+      name: j-e-c
       type: request
   - delete:
       match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
-      name: J-E-C                        # 同上，大写写法
+      name: J-E-C
       type: request
   - delete:
       match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
-      name: j-e-h                        # 响应加密协商头
+      name: j-e-h
       type: request
   - delete:
       match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
-      name: J-E-H                        # 同上，大写写法
+      name: J-E-H
       type: request
   - delete:
       match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
-      name: available-dictionary         # 字典压缩协商头，删掉避免回 dcb 压缩包
+      name: available-dictionary
       type: request
   - delete:
       match: '^https?://(?:api\.m\.jd\.com|beta-api\.m\.jd\.com|api-ai\.jd\.com)/'
-      name: Available-Dictionary         # 同上，首字母大写写法
+      name: Available-Dictionary
       type: request
 
-# ── 本地应答 ──
 map_locals:
-  # 弹窗接口回空。
-  # 引导气泡接口回空。
-  # 悬浮挂件接口回空。
-  # 底栏角标接口回空。
   - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=(?:queryPagePopWindow|babelGetGuideTips|getWidgetV\d+|stationPullService|pendant|videoRedPacket|hourOrder_entrance_bubble|discoverCorner\w*|bottomNavigationCorner\w*)(?:&|$)'
     status_code: 200
     headers:
       Content-Type: application/json
     body: '{"code":"0","subCode":"0","isShow":"0","msg":"success","result":{},"success":true}'
-  # 底栏图标上轮播的角标
   - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=cornerCarousel(?:&|$)'
     status_code: 200
     headers:
       Content-Type: application/json
     body: '{"code":"0","bizCode":"0","message":"success","data":{"cornerInfoList":[]}}'
-  # 底栏冒出的气泡
   - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=getBubbleInfo(?:&|$)'
     status_code: 200
     headers:
       Content-Type: application/json
     body: '{"code":"0","result":[]}'
-  # 首页搜索框里轮播的推广词
   - match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/client\.action\?(?:.*&)?functionId=searchBoxWord(?:&|$)'
     status_code: 200
     headers:
       Content-Type: application/json
     body: '{"code":"0","data":[],"list":[]}'
-  # 秒送搜索推荐榜单
   - match: '^https?://color\.jddj\.com/client\.action\?(?:.*&)?functionId=search_recommendRanking(?:&|$)'
     status_code: 200
     headers:
       Content-Type: application/json
     body: '{"code":"0","result":[]}'
-  # 底栏动效角标
   - match: '^https?://storage\.jd\.com/appcms/\d+homeLabel\w*\.json'
     status_code: 200
     headers:
       Content-Type: application/json
     body: '{}'
 
-# ── 脚本 ──
 scriptings:
   - http_response:
       name: 京东去广告
       match: '^https?://(?:(?:beta-)?api\.m\.jd\.com|api-ai\.jd\.com)/(?:client\.action|api)?\?(?:[^#]*&)?functionId=(?:basicConfig|start|uniformRecommend|queryMessages\w*|msgConfig|welcomeHome|personinfoBusiness|jdDiscoveryFloorWithList|hotSearchTerms|qryAppBabelFloors|queryUpgradeMultiTab|queryWechatDomainActivity_jsf)(?:&|$)'
-      script_url: 'https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd-lite.js'
-      body_required: true
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd-lite.js
       max_size: 2097152
       timeout: 8
-  # H5 活动页脚本，删新品页右下角浮标。
+      body_required: true
   - http_response:
       name: 京东去广告-H5浮标
       match: '^https?://(?:pro|h5static)\.m\.jd\.com/mall/active/(?:3qiRpDyYgnnYFbuzuTatBgbKdtFr|3ejBfFZtaQMQ4RYpBxHekmm9vyrs)/'
-      script_url: 'https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd-lite.js'
-      body_required: true
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd-lite.js
       max_size: 2097152
       timeout: 8
-  # 慢慢买比价
+      body_required: true
   - http_request:
       name: 京东比价-慢慢买ck抓取
       match: '^https://apapia-sqk-weblogic\.manmanbuy\.com/baoliao/center/menu$'
-      script_url: 'https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd_price_ck.js'
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd_price_ck.js
       body_required: true
   - http_response:
       name: 京东比价-历史价格
       match: '^https://in\.m\.jd\.com/product/graphext/\d+\.html'
-      script_url: 'https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd_price.js'
-      body_required: true
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/jd_price.js
       timeout: 30
+      body_required: true
 
-# ── MITM 主机名 ──
 mitm:
   hostnames:
-    - api.m.jd.com                       # 京东核心 API 网关（主接口）
-    - beta-api.m.jd.com                  # 京东核心 API 网关（beta 备用）
-    - api-ai.jd.com                      # 京东 api-ai 网关（角标等接口）
-    - color.jddj.com                     # 秒送网关（搜索推荐榜单本地应答）
-    - pro.m.jd.com                       # 京东 H5 活动页（新品页浮标）
-    - h5static.m.jd.com                  # 京东 H5 静态页面（新品页浮标）
-    - storage.jd.com                     # 京东存储（底栏角标配置）
-    - in.m.jd.com                        # 京东商品历史价格页（比价）
-    - apapia-sqk-weblogic.manmanbuy.com  # 慢慢买接口（比价 ck 抓取）
+    - api.m.jd.com
+    - beta-api.m.jd.com
+    - api-ai.jd.com
+    - color.jddj.com
+    - pro.m.jd.com
+    - h5static.m.jd.com
+    - storage.jd.com
+    - in.m.jd.com
+    - apapia-sqk-weblogic.manmanbuy.com

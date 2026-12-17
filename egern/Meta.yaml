@@ -1,4 +1,4 @@
-name: "Meta"
+name: Meta
 description: Meta系应用独立设置代理策略。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/Meta.png
 
@@ -14,434 +14,407 @@ compat_arguments:
   DEVELOPER_POLICY: "Proxy"
   CDNIP_POLICY: "Proxy"
 
-compat_arguments_desc: "每个参数独立设置策略组。Proxy 代理，DIRECT 直连。"
+compat_arguments_desc: 每个参数独立设置策略组。Proxy 代理，DIRECT 直连。
 
 rules:
-  # Facebook
   - domain_suffix:
-      match: "facebook.com"
+      match: facebook.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebook.net"
+      match: facebook.net
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebook.org"
+      match: facebook.org
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fb.com"
+      match: fb.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fb.me"
+      match: fb.me
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fb.watch"
+      match: fb.watch
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fb.gg"
+      match: fb.gg
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fburl.com"
+      match: fburl.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fbsbx.com"
+      match: fbsbx.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fbsbx.net"
+      match: fbsbx.net
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "thefacebook.com"
+      match: thefacebook.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebookbrand.com"
+      match: facebookbrand.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebookmail.com"
+      match: facebookmail.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "fbworkmail.com"
+      match: fbworkmail.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebookpay.com"
+      match: facebookpay.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebookportal.com"
+      match: facebookportal.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebooklive.com"
+      match: facebooklive.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "facebookgames.com"
+      match: facebookgames.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "freebasics.com"
+      match: freebasics.com
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_suffix:
-      match: "internet.org"
+      match: internet.org
       policy: "{{{FACEBOOK_POLICY}}}"
-
-  # Instagram
   - domain_suffix:
-      match: "instagram.com"
+      match: instagram.com
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "cdninstagram.com"
+      match: cdninstagram.com
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "instagram.net"
+      match: instagram.net
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "cdninstagram.net"
+      match: cdninstagram.net
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "ig.me"
+      match: ig.me
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "igcdn.com"
+      match: igcdn.com
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "igtv.com"
+      match: igtv.com
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "instagram-brand.com"
+      match: instagram-brand.com
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "instagram-press.com"
+      match: instagram-press.com
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_suffix:
-      match: "instagram-engineering.com"
+      match: instagram-engineering.com
       policy: "{{{INSTAGRAM_POLICY}}}"
-
-  # Messenger
   - domain_suffix:
-      match: "messenger.com"
+      match: messenger.com
       policy: "{{{MESSENGER_POLICY}}}"
   - domain_suffix:
-      match: "fbmessenger.com"
+      match: fbmessenger.com
       policy: "{{{MESSENGER_POLICY}}}"
   - domain_suffix:
-      match: "m.me"
+      match: m.me
       policy: "{{{MESSENGER_POLICY}}}"
   - domain_suffix:
-      match: "messengerdevelopers.com"
+      match: messengerdevelopers.com
       policy: "{{{MESSENGER_POLICY}}}"
-
-  # WhatsApp
   - domain_suffix:
-      match: "whatsapp.com"
+      match: whatsapp.com
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsapp.net"
+      match: whatsapp.net
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsapp.biz"
+      match: whatsapp.biz
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "wa.me"
+      match: wa.me
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsapp.org"
+      match: whatsapp.org
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsapp.tv"
+      match: whatsapp.tv
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsapp.info"
+      match: whatsapp.info
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsapp.cc"
+      match: whatsapp.cc
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_suffix:
-      match: "whatsappbrand.com"
+      match: whatsappbrand.com
       policy: "{{{WHATSAPP_POLICY}}}"
-
-  # Threads
   - domain_suffix:
-      match: "threads.net"
+      match: threads.net
       policy: "{{{THREADS_POLICY}}}"
   - domain_suffix:
-      match: "threads.com"
+      match: threads.com
       policy: "{{{THREADS_POLICY}}}"
   - domain_suffix:
-      match: "facebookthreads.net"
+      match: facebookthreads.net
       policy: "{{{THREADS_POLICY}}}"
-
-  # Meta AI / Muse / Llama
   - domain_suffix:
-      match: "meta.com"
+      match: meta.com
       policy: "{{{METAAI_POLICY}}}"
   - domain_suffix:
-      match: "meta.ai"
+      match: meta.ai
       policy: "{{{METAAI_POLICY}}}"
   - domain_suffix:
-      match: "metaaivm.com"
+      match: metaaivm.com
       policy: "{{{METAAI_POLICY}}}"
   - domain_suffix:
-      match: "muse.ai"
+      match: muse.ai
       policy: "{{{METAAI_POLICY}}}"
   - domain_suffix:
-      match: "llama.com"
+      match: llama.com
       policy: "{{{METAAI_POLICY}}}"
   - domain_suffix:
-      match: "metaaiusercontent.com"
+      match: metaaiusercontent.com
       policy: "{{{METAAI_POLICY}}}"
   - domain_suffix:
-      match: "atmeta.com"
+      match: atmeta.com
       policy: "{{{METAAI_POLICY}}}"
-
-  # Oculus / Meta Quest
   - domain_suffix:
-      match: "oculus.com"
+      match: oculus.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculuscdn.com"
+      match: oculuscdn.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "ocul.us"
+      match: ocul.us
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculusvr.com"
+      match: oculusvr.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculusrift.com"
+      match: oculusrift.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculusconnect.com"
+      match: oculusconnect.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculusforbusiness.com"
+      match: oculusforbusiness.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "buyoculus.com"
+      match: buyoculus.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "binoculus.com"
+      match: binoculus.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculus3d.com"
+      match: oculus3d.com
       policy: "{{{OCULUS_POLICY}}}"
   - domain_suffix:
-      match: "oculusblog.com"
+      match: oculusblog.com
       policy: "{{{OCULUS_POLICY}}}"
-
-  # Workplace
   - domain_suffix:
-      match: "workplace.com"
+      match: workplace.com
       policy: "{{{WORKPLACE_POLICY}}}"
   - domain_suffix:
-      match: "facebookwork.com"
+      match: facebookwork.com
       policy: "{{{WORKPLACE_POLICY}}}"
   - domain_suffix:
-      match: "workplaceusecases.com"
+      match: workplaceusecases.com
       policy: "{{{WORKPLACE_POLICY}}}"
-
-  # Developer / Ads / Payments
   - domain:
-      match: "developers.facebook.com"
+      match: developers.facebook.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "facebookdevelopers.com"
+      match: facebookdevelopers.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "facebookads.com"
+      match: facebookads.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "facebookmarketingpartners.com"
+      match: facebookmarketingpartners.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "facebookblueprint.net"
+      match: facebookblueprint.net
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "accountkit.com"
+      match: accountkit.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "crowdtangle.com"
+      match: crowdtangle.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "fbthirdpartypixel.net"
+      match: fbthirdpartypixel.net
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "fbthirdpartypixel.com"
+      match: fbthirdpartypixel.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "opengraphprotocol.com"
+      match: opengraphprotocol.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "opengraphprotocol.org"
+      match: opengraphprotocol.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "ogp.me"
+      match: ogp.me
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "facebookconnect.com"
-      policy: "{{{DEVELOPER_POLICY}}}"
-
-  # Meta Open Source
-  - domain_suffix:
-      match: "reactjs.org"
+      match: facebookconnect.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "reactjs.com"
+      match: reactjs.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "react.com"
+      match: reactjs.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "rocksdb.org"
+      match: react.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "hhvm.com"
+      match: rocksdb.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "hacklang.org"
+      match: hhvm.com
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "flowtype.org"
+      match: hacklang.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "draftjs.org"
+      match: flowtype.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "fasttext.cc"
+      match: draftjs.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "botorch.org"
+      match: fasttext.cc
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "buckbuild.com"
+      match: botorch.org
       policy: "{{{DEVELOPER_POLICY}}}"
   - domain_suffix:
-      match: "recoiljs.org"
+      match: buckbuild.com
       policy: "{{{DEVELOPER_POLICY}}}"
-
-  # CDN / Infrastructure
   - domain_suffix:
-      match: "fbcdn.net"
+      match: recoiljs.org
+      policy: "{{{DEVELOPER_POLICY}}}"
+  - domain_suffix:
+      match: fbcdn.net
       policy: "{{{CDNIP_POLICY}}}"
   - domain_suffix:
-      match: "fbcdn.com"
+      match: fbcdn.com
       policy: "{{{CDNIP_POLICY}}}"
   - domain:
-      match: "fbcdn-a.akamaihd.net"
+      match: fbcdn-a.akamaihd.net
       policy: "{{{CDNIP_POLICY}}}"
   - domain_suffix:
-      match: "fna.fbcdn.net"
+      match: fna.fbcdn.net
       policy: "{{{CDNIP_POLICY}}}"
   - domain_suffix:
-      match: "tfbnw.net"
+      match: tfbnw.net
       policy: "{{{CDNIP_POLICY}}}"
   - domain_suffix:
-      match: "internalfb.com"
+      match: internalfb.com
       policy: "{{{CDNIP_POLICY}}}"
   - domain_suffix:
-      match: "mcrouter.net"
+      match: mcrouter.net
       policy: "{{{CDNIP_POLICY}}}"
-
-  # Domain Keyword
   - domain_keyword:
-      match: "facebook"
+      match: facebook
       policy: "{{{FACEBOOK_POLICY}}}"
   - domain_keyword:
-      match: "instagram"
+      match: instagram
       policy: "{{{INSTAGRAM_POLICY}}}"
   - domain_keyword:
-      match: "whatsapp"
+      match: whatsapp
       policy: "{{{WHATSAPP_POLICY}}}"
   - domain_keyword:
-      match: "oculus"
+      match: oculus
       policy: "{{{OCULUS_POLICY}}}"
-
-  # IPv4
   - ip_cidr:
-      match: "31.13.24.0/21"
+      match: 31.13.24.0/21
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "31.13.64.0/18"
+      match: 31.13.64.0/18
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "31.13.96.0/19"
+      match: 31.13.96.0/19
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "45.64.40.0/22"
+      match: 45.64.40.0/22
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "57.144.0.0/14"
+      match: 57.144.0.0/14
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "66.220.144.0/20"
+      match: 66.220.144.0/20
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "69.63.176.0/20"
+      match: 69.63.176.0/20
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "69.171.224.0/19"
+      match: 69.171.224.0/19
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "102.132.96.0/21"
+      match: 102.132.96.0/21
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "103.4.96.0/22"
+      match: 103.4.96.0/22
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "129.134.0.0/17"
+      match: 129.134.0.0/17
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "157.240.0.0/17"
+      match: 157.240.0.0/17
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "157.240.192.0/18"
+      match: 157.240.192.0/18
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "163.70.128.0/17"
+      match: 163.70.128.0/17
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "173.252.64.0/18"
+      match: 173.252.64.0/18
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "173.252.96.0/19"
+      match: 173.252.96.0/19
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "179.60.192.0/22"
+      match: 179.60.192.0/22
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "204.15.20.0/22"
+      match: 204.15.20.0/22
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "74.119.76.0/22"
+      match: 74.119.76.0/22
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "185.89.216.0/23"
+      match: 185.89.216.0/23
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr:
-      match: "185.89.218.0/23"
-      policy: "{{{CDNIP_POLICY}}}"
-      no_resolve: true
-
-  # IPv6
-  - ip_cidr6:
-      match: "2a03:2880::/32"
+      match: 185.89.218.0/23
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
   - ip_cidr6:
-      match: "2620:0:1c00::/40"
+      match: 2a03:2880::/32
+      policy: "{{{CDNIP_POLICY}}}"
+      no_resolve: true
+  - ip_cidr6:
+      match: 2620:0:1c00::/40
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true

@@ -1,7 +1,6 @@
 name: 闲鱼
 description: 过滤闲鱼广告，精简部分页面。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/goofish.png
-dns: {}
 
 rules:
   - domain_suffix:
@@ -10,97 +9,39 @@ rules:
   - and:
       match:
         - url_regex:
-            match: ^http://.+/amdc/mobileDispatch
+            match: '^http://.+/amdc/mobileDispatch'
         - user_agent:
             match: '%E9%97%B2%E9%B1%BC*'
       policy: REJECT
 
-rewrites:
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads/
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home\.top/
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.buy\.feeds/
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.discover/1\.0
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate/
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/1\.0
-    actions:
-      - respond:
-          status: 404
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate/1\.0
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh/1\.0
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render/
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.detailpage\.search\.shade/
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemessage\.user\.query\.top\.resource
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.recommend\.tab
-    actions:
-      - respond:
-          status: 200
-          headers:
-            Content-Type: application/json
-          body: '{}'
-  - match: (?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/3\.0
-    actions:
-      - respond:
-          status: 404
+url_rewrites:
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads/'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home\.top/'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.buy\.feeds/'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.search\.discover/1\.0'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate/'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/1\.0'
+    location: http://reject/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate/1\.0'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh/1\.0'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.idle\.trade\.item\.recommend\.render/'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.detailpage\.search\.shade/'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemessage\.user\.query\.top\.resource'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.item\.recommend\.tab'
+    location: http://reject-dict/
+  - match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/3\.0'
+    location: http://reject/
+
 body_rewrites:
   - response_jq:
       match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlehome\.widget\.refresh\.get/'
@@ -153,15 +94,15 @@ body_rewrites:
   - response_jq:
       match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.trade\.order\.render/'
       filter: 'del(.data.bottomBarVO.benefitPointAtmosphere) | .data.components |= map(select(.render != "meanTimeBuyVO"))'
-  # ciallo~
   - response_jq:
       match: '(?i)^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/'
       filter: '.data.container.sections = (.data.container.sections | map(select(.index == "0" or .index == "1" or .index == "3"))) | del(.data.container.sections[0].item.level) | .data.ability = []'
+
 scriptings:
   - http_response:
       name: 闲鱼
       match: '^https://(?:acs|g-acs)\.m\.goofish\.com/gw/(?:mtop\.taobao\.idlehome\.home\.nextfresh|mtop\.taobao\.idle\.local\.home|mtop\.taobao\.idlehome\.home\.circle\.list|mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter|mtop\.taobao\.idlemtopsearch\.search|mtop\.taobao\.idle\.local\.flow\.plat\.section)(?:/|$)'
-      script_url: 'https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/goofish.js'
+      script_url: https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/goofish.js
       update_interval: 86400
       max_size: 2097152
       timeout: 30
@@ -170,6 +111,5 @@ scriptings:
 
 mitm:
   hostnames:
-    includes:
-      - acs.m.goofish.com
-      - g-acs.m.goofish.com
+    - acs.m.goofish.com
+    - g-acs.m.goofish.com

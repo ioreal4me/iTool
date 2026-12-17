@@ -1,7 +1,7 @@
 name: 淘宝
 description: 过滤淘宝广告
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/taobao.png
-dns: {}
+
 rules:
   - and:
       match:
@@ -30,7 +30,6 @@ rules:
       policy: REJECT
 
 url_rewrites:
-  
   - match: '^https://acs\.m\.taobao\.com/gw/mtop\.taobao\.shot\.resources\.load/'
     location: http://reject-dict/
   - match: '^https://acs\.m\.taobao\.com/gw/mtop\.alibaba\.advertisementservice\.getadv'
@@ -63,7 +62,6 @@ url_rewrites:
     location: http://reject-dict/
 
 body_rewrites:
-  
   - response_jq:
       match: '^https://poplayer\.template\.alibaba\.com/'
       filter: '.res.images = [] | .res.videos = [] | .enable = false | .mainRes.images = []'

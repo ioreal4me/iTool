@@ -1,7 +1,6 @@
 name: 闲鱼
 description: 过滤闲鱼广告，精简部分页面。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/goofish.png
-dns: {}
 
 rules:
   - user_agent:
@@ -28,7 +27,6 @@ url_rewrites:
     location: http://reject/
   - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.playboy\.recommend/3\.0'
     location: http://reject/
-
   - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlecommerce\.splash\.ads'
     location: http://reject-dict/
   - match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idlemtopsearch\.item\.search\.activate'
@@ -90,7 +88,6 @@ body_rewrites:
   - response_jq:
       match: '^https://acs\.m\.goofish\.com/gw/mtop\.taobao\.idle\.local\.home/'
       filter: '.data.sections = (.data.sections | map(select(.data.bizType != "AD")))'
-  # ciallo~
   - response_jq:
       match: '^https://acs\.m\.goofish\.com/gw/mtop\.idle\.user\.page\.my\.adapter/'
       filter: '.data.container.sections = (.data.container.sections | map(select(.index == "0" or .index == "1" or .index == "3"))) | del(.data.container.sections[0].item.level.exContent.ipList) | .data.container.sections[0].item.level.exContent.image = "" | .data.ability = []'

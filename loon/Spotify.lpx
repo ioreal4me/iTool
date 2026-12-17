@@ -1,6 +1,5 @@
 #!name = Spotify
 #!desc = 去除Spotify广告，解锁部分Premium功能。
-#!author = devchristian1337
 #!icon = https://raw.githubusercontent.com/ioreal4me/icon/main/Spotify.png
 
 [Argument]
@@ -9,8 +8,7 @@ hide_membership_info = switch,true,tag=隐藏会员信息,desc=隐藏设置里�
 hide_ai_dj = switch,true,tag=隐藏 AI DJ,desc=屏蔽 AI DJ 入口, 使其不在 App 中出现
 
 [Rule]
-AND,((DOMAIN-SUFFIX, spotify.com), (PROTOCOL, QUIC)),REJECT
-
+AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
 DOMAIN,aet.spotify.com,REJECT
 
 [Rewrite]
@@ -18,19 +16,17 @@ DOMAIN,aet.spotify.com,REJECT
 ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ header-del if-none-match
 ^https:\/\/(spclient\.wg|.*-spclient)\.spotify\.com(:443)?\/pendragon reject-dict
 ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:ads\/|ad-logic\/|[^?#]*\/ad-on-app-open|premium-marketing\/upsellOffer) reject
-
 request if ${url} ~= /^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/watch-feed-entrypoints\/v\d\/discovery-from-seed/ && ${hide_discovery_feed} == true then reject_dict(200)
 request if ${url} ~= /^https:\/\/[\w-]+-spclient\.spotify\.com(?::443)?\/pam-view-service\// && ${hide_membership_info} == true then reject_dict(200)
 request if ${url} ~= /37i9dQZF1EYkqdzj48dyYq/ && ${hide_ai_dj} == true then reject_dict(200)
 
+[Script]
+http-request ^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-gabo.js, tag=Spotify gabo, timeout=10
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-NoSearchAd.js, tag=Spotify 搜索广告, requires-body=true, binary-body-mode=true, timeout=10
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/ script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-NoHomeAd.js, tag=Spotify 首页广告, requires-body=true, binary-body-mode=true, timeout=10
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-NoScrollAd.js, tag=Spotify 滚动广告, requires-body=true, binary-body-mode=true, timeout=10
+http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-proto-ev3.js, tag=Spotify protobuf (本地), requires-body=true, binary-body-mode=true, timeout=10
+http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-proto-ev3.js, tag=Spotify protobuf (9.1.98+ 配置与属性), requires-body=true, binary-body-mode=true, timeout=10
+
 [Mitm]
 hostname = spclient.wg.spotify.com, *spclient.spotify.com
-
-[Script]
-http-request ^https:\/\/(.*-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-gabo.js, timeout=10, tag=Spotify gabo
-
-http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-NoSearchAd.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify 搜索广告
-http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/ script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-NoHomeAd.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify 首页广告
-http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-NoScrollAd.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify 滚动广告
-http-response ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/(bootstrap\/v1\/bootstrap|user-customization-service\/v1\/customize)(\?.*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify protobuf (本地)
-http-response ^https:\/\/(?:spclient\.wg|[\w-]+-spclient)\.spotify\.com(?::443)?\/(?:remote-config-resolver\/v\d+\/configuration|nebula\/v\d+\/configuration\/attributes)(?:\?[^#]*)?$ script-path=https://raw.githubusercontent.com/ioreal4me/oi/main/scripts/Spotify-proto-ev3.js, requires-body=true, binary-body-mode=true, timeout=10, tag=Spotify protobuf (9.1.98+ 配置与属性)
