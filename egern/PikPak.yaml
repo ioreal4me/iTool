@@ -1,5 +1,5 @@
 name: PikPak
-description: PikPak域名规则，支持独立编辑代理策略
+description: PikPak域名规则，独立设置代理策略。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/pikpak.png
 
 # 独立策略参数
