@@ -1,5 +1,5 @@
 name: "Meta"
-description: "Meta系分流，各应用独立设置代理策略"
+description: Meta系应用独立设置代理策略。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/Meta.png
 
 compat_arguments:
