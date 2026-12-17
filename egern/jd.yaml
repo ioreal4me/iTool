@@ -1,7 +1,6 @@
 # 上游作者：Hey-sayiwanna
-
-name: 京东去广告
-description: 净化京东app，内嵌慢慢买比价。
+name: 京东
+description: 过滤京东广告，精简部分页面，商品详情页嵌入历史价格表。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/jd.png
 
 rules:
