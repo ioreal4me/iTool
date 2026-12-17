@@ -1,8 +1,5 @@
-/**
-* 闲鱼去广告 - Egern 脚本
-* 基于 qiny69-oi/7788 的 goofish.js 修改（2026-11-23）：
-* 第 3 分支（个人主页 my.adapter）新增删除会员等级卡（闲鱼会员 X5 那条），其余与原版一致。
-*/
+// goofish.js — 闲鱼去广告脚本
+// 删除首页、定位地区、个人主页、商品详情、搜索结果和同城页的广告与运营内容，删除个人主页的会员等级卡。
 
 export default async function (ctx) {
 const url = ctx.request?.url || "";

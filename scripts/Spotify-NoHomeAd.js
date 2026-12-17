@@ -1,11 +1,5 @@
-// 移除 Spotify 首页信息流（casita/v1/home/*）中的广告区块。
-// 响应是 protobuf：字段 1 包裹区块列表，每个区块都是一个
-// 字段 1 消息，其第一个字段是标题头（"spotify:section:<id>|<name>"），其后是
-// 一个内容字段，字段号标识区块类型。广告区块按名称识别（如
-// "brand-ad"，即快捷方式下方显示的视频 HPTO），或按内容字段识别
-// （20：品牌广告，21：旧版首页广告）。整个区块会被丢弃，
-// 外层包裹随之重新编码；任何意外情况都原样放行。
-
+// Spotify-NoHomeAd.js — Spotify 首页去广告脚本
+// 移除 Spotify 首页信息流中的广告区块。
 const AD_NAME = /\|(?:brand-ad|hpto|[a-z0-9-]*-ad)$/;
 const AD_FIELDS = new Set([20, 21]);
 
@@ -31,7 +25,6 @@ function writeVarint(value) {
   return out;
 }
 
-// 读取区块消息的标题头名称和内容字段号。
 function describeSection(section) {
   let r = readVarint(section, 0);
   if (r.value !== 0x0a) return null; // 标题头必须是字段 1，且为长度分隔类型
@@ -53,7 +46,6 @@ function isAd(info) {
 }
 
 function stripAds(body) {
-  // 顶层：字段 1（键 0x0a）包裹区块列表。
   let r = readVarint(body, 0);
   if (r.value !== 0x0a) return null;
   r = readVarint(body, r.pos);

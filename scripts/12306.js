@@ -1,3 +1,4 @@
+// 12306.js — 12306去广告脚本
 !(function () {
   let e,
     a = JSON.parse($request.body);

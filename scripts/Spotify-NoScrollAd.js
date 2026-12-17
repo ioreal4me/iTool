@@ -1,10 +1,5 @@
-// 移除 Spotify 滚动信息流（scrollsita/v*/scroll/spotify）中的广告块。
-// 响应是 protobuf，其字段 30 承载广告块。该字段不会被删除，
-// 而是改号为未知字段（1000），这样客户端会跳过它，消息其余部分保持完整。
-// 消息会被完整解析（顶层及最深 3 层的嵌套消息），
-// 第一个匹配字段会被改名，所有外层长度随之重新计算。
-// 任何意外情况都原样放行。
-
+// Spotify-NoScrollAd.js — Spotify 滚动信息流去广告脚本
+// 移除 Spotify 滚动信息流中的广告块。
 const AD_FIELD = 30;
 const UNKNOWN_FIELD = 1000;
 const MAX_DEPTH = 3;
@@ -42,7 +37,6 @@ function concat(parts) {
   return out;
 }
 
-// 把一条 protobuf 消息解析为其字段（保留每个字段的原始字节）。
 function parseFields(buf) {
   const fields = [];
   let pos = 0;
@@ -73,7 +67,6 @@ function wrap(no, payload) {
   return concat([Uint8Array.from(writeVarint(no * 8 + 2)), Uint8Array.from(writeVarint(payload.length)), payload]);
 }
 
-// 返回第一个匹配字段已改名的重建消息；若不存在则返回 null。
 function renameField(buf, depth, matches) {
   const fields = parseFields(buf);
   for (let i = 0; i < fields.length; i++) {

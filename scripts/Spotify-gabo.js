@@ -1,3 +1,5 @@
+// Spotify-gabo.js — Spotify 脚本
+// 对 gabo 接口直接返回空的成功响应。
 console.log("Auto-generated gabo response");
 $done({
   response: {

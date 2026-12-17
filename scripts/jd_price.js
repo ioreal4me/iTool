@@ -1,4 +1,5 @@
-// 京东比价
+// jd_price.js — 京东比价嵌入脚本
+// 用慢慢买接口查商品历史价格，把比价结果嵌入京东商品页。
 
 const SECRET_KEY = "3E41D1331F5DDAFCD0A38FE2D52FF66F";
 const CK_KEY = "manmanbuy_val";
@@ -156,7 +157,7 @@ function customString(obj) {
     .join("");
 }
 
-// MD5（RFC 1321），按 UTF-8 字节计算，与 CryptoJS 的字符串输入行为一致
+// MD5 按 RFC 1321 和 UTF-8 字节计算，与 CryptoJS 的字符串输入行为一致。
 function md5(str) {
   const bytes = utf8Bytes(str);
   const bitLen = bytes.length * 8;

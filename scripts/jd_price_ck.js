@@ -1,4 +1,5 @@
-// 京东比价
+// jd_price_ck.js — 京东比价获取脚本
+// 获取慢慢买请求的 CK 并存入本地存储，供 jd_price.js 嵌入比价时使用。
 
 export default async function (ctx) {
   const body = await ctx.request.text();
