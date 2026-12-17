@@ -1,5 +1,5 @@
 name: 微博轻享版
-description: 微博轻享版净化
+description: 过滤微博轻享版广告，精简部分页面。
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/wb.png
 dns: {}
 rewrites:
