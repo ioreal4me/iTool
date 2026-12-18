@@ -1,0 +1,41 @@
+name: WeTalk
+
+description: WeTalk 每日签到和 5 次视频奖励，打开「我的」页自动获取 CK。
+
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/WeTalk.png
+
+compat_arguments:
+  POLICY: 港澳台
+
+compat_arguments_desc: "签到请求走的策略组名称；返回 100008 或连接、SSL 错误时会自动改走直连。"
+
+scriptings:
+  - http_request:
+      name: WeTalk获取CK
+      match: '^https://api\.wetalkapp\.com/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/pingme-wetalk.js
+      env:
+        APP: WeTalk
+        POLICY: "{{{POLICY}}}"
+      timeout: 10
+  - http_response:
+      name: WeTalk保存邀请码
+      match: '^https://api\.wetalkapp\.com/app/getInviteCode'
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/pingme-wetalk.js
+      env:
+        APP: WeTalk
+        POLICY: "{{{POLICY}}}"
+      timeout: 10
+      body_required: true
+  - schedule:
+      name: WeTalk签到与5次视频
+      cron: "55 8 * * *"
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/pingme-wetalk.js
+      env:
+        APP: WeTalk
+        POLICY: "{{{POLICY}}}"
+      timeout: 300
+
+mitm:
+  hostnames:
+    - api.wetalkapp.com

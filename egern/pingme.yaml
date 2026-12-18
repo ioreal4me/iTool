@@ -1,0 +1,41 @@
+name: PingMe
+
+description: PingMe 每日签到和 5 次视频奖励，打开「我的」页自动获取 CK。
+
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/PingMe.png
+
+compat_arguments:
+  POLICY: 港澳台
+
+compat_arguments_desc: "签到请求走的策略组名称；返回 100008 或连接、SSL 错误时会自动改走直连。"
+
+scriptings:
+  - http_request:
+      name: PingMe获取CK
+      match: '^https://api\.pingmeapp\.net/app/(queryBalanceAndBonus|getProfile|getInviteCode|queryInviteInfo)'
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/pingme-wetalk.js
+      env:
+        APP: PingMe
+        POLICY: "{{{POLICY}}}"
+      timeout: 10
+  - http_response:
+      name: PingMe保存邀请码
+      match: '^https://api\.pingmeapp\.net/app/getInviteCode'
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/pingme-wetalk.js
+      env:
+        APP: PingMe
+        POLICY: "{{{POLICY}}}"
+      timeout: 10
+      body_required: true
+  - schedule:
+      name: PingMe签到与5次视频
+      cron: "25 8 * * *"
+      script_url: https://raw.githubusercontent.com/ioreal4me/iTool/main/scripts/pingme-wetalk.js
+      env:
+        APP: PingMe
+        POLICY: "{{{POLICY}}}"
+      timeout: 300
+
+mitm:
+  hostnames:
+    - api.pingmeapp.net
