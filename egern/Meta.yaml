@@ -17,6 +17,7 @@ compat_arguments:
 compat_arguments_desc: 每个参数独立设置策略组。Proxy 代理，DIRECT 直连。
 
 rules:
+  # Facebook
   - domain_suffix:
       match: facebook.com
       policy: "{{{FACEBOOK_POLICY}}}"
@@ -77,6 +78,8 @@ rules:
   - domain_suffix:
       match: internet.org
       policy: "{{{FACEBOOK_POLICY}}}"
+
+  # Instagram
   - domain_suffix:
       match: instagram.com
       policy: "{{{INSTAGRAM_POLICY}}}"
@@ -107,6 +110,8 @@ rules:
   - domain_suffix:
       match: instagram-engineering.com
       policy: "{{{INSTAGRAM_POLICY}}}"
+
+  # Messenger
   - domain_suffix:
       match: messenger.com
       policy: "{{{MESSENGER_POLICY}}}"
@@ -119,6 +124,8 @@ rules:
   - domain_suffix:
       match: messengerdevelopers.com
       policy: "{{{MESSENGER_POLICY}}}"
+
+  # WhatsApp
   - domain_suffix:
       match: whatsapp.com
       policy: "{{{WHATSAPP_POLICY}}}"
@@ -146,6 +153,8 @@ rules:
   - domain_suffix:
       match: whatsappbrand.com
       policy: "{{{WHATSAPP_POLICY}}}"
+
+  # Threads
   - domain_suffix:
       match: threads.net
       policy: "{{{THREADS_POLICY}}}"
@@ -155,6 +164,8 @@ rules:
   - domain_suffix:
       match: facebookthreads.net
       policy: "{{{THREADS_POLICY}}}"
+
+  # Meta AI / Muse / Llama
   - domain_suffix:
       match: meta.com
       policy: "{{{METAAI_POLICY}}}"
@@ -176,6 +187,8 @@ rules:
   - domain_suffix:
       match: atmeta.com
       policy: "{{{METAAI_POLICY}}}"
+
+  # Oculus / Meta Quest
   - domain_suffix:
       match: oculus.com
       policy: "{{{OCULUS_POLICY}}}"
@@ -209,6 +222,8 @@ rules:
   - domain_suffix:
       match: oculusblog.com
       policy: "{{{OCULUS_POLICY}}}"
+
+  # Workplace
   - domain_suffix:
       match: workplace.com
       policy: "{{{WORKPLACE_POLICY}}}"
@@ -218,6 +233,8 @@ rules:
   - domain_suffix:
       match: workplaceusecases.com
       policy: "{{{WORKPLACE_POLICY}}}"
+
+  # Developer / Ads / Payments
   - domain:
       match: developers.facebook.com
       policy: "{{{DEVELOPER_POLICY}}}"
@@ -257,6 +274,8 @@ rules:
   - domain_suffix:
       match: facebookconnect.com
       policy: "{{{DEVELOPER_POLICY}}}"
+
+  # Meta Open Source
   - domain_suffix:
       match: reactjs.org
       policy: "{{{DEVELOPER_POLICY}}}"
@@ -293,6 +312,8 @@ rules:
   - domain_suffix:
       match: recoiljs.org
       policy: "{{{DEVELOPER_POLICY}}}"
+
+  # CDN / Infrastructure
   - domain_suffix:
       match: fbcdn.net
       policy: "{{{CDNIP_POLICY}}}"
@@ -314,6 +335,8 @@ rules:
   - domain_suffix:
       match: mcrouter.net
       policy: "{{{CDNIP_POLICY}}}"
+
+  # Domain Keyword
   - domain_keyword:
       match: facebook
       policy: "{{{FACEBOOK_POLICY}}}"
@@ -326,6 +349,8 @@ rules:
   - domain_keyword:
       match: oculus
       policy: "{{{OCULUS_POLICY}}}"
+
+  # IPv4
   - ip_cidr:
       match: 31.13.24.0/21
       policy: "{{{CDNIP_POLICY}}}"
@@ -410,6 +435,8 @@ rules:
       match: 185.89.218.0/23
       policy: "{{{CDNIP_POLICY}}}"
       no_resolve: true
+
+  # IPv6
   - ip_cidr6:
       match: 2a03:2880::/32
       policy: "{{{CDNIP_POLICY}}}"
