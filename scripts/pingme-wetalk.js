@@ -1,5 +1,4 @@
 // pingme-wetalk.js — PingMe 与 WeTalk 每日签到和视频奖励脚本
-// 打开 App 的「我的」页自动获取 CK，每天定时签到并领取 5 次视频奖励，逻辑来自 ZenmoFeiShi 的圈 X 脚本。
 
 function MD5(string) {
   function RotateLeft(lValue, iShiftBits) { return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits)); }
