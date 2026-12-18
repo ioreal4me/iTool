@@ -5,7 +5,7 @@ description: PingMe 每日签到和 5 次视频奖励，打开「我的」页自
 icon: https://raw.githubusercontent.com/ioreal4me/icon/main/PingMe.png
 
 compat_arguments:
-  POLICY: 港澳台
+  POLICY: PROXY
 
 compat_arguments_desc: "签到请求走的策略组名称；返回 100008 或连接、SSL 错误时会自动改走直连。"
 
