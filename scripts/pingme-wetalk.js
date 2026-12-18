@@ -1,4 +1,5 @@
 // pingme-wetalk.js — PingMe 与 WeTalk 每日签到和视频奖励脚本
+// 打开 App 的「我的」页自动获取 CK，每天定时签到并领取 5 次视频奖励，逻辑来自 ZenmoFeiShi 的圈 X 脚本。
 
 function MD5(string) {
   function RotateLeft(lValue, iShiftBits) { return (lValue << iShiftBits) | (lValue >>> (32 - iShiftBits)); }
@@ -94,7 +95,13 @@ const APPS = {
 
 const SECRET = '0fOiukQq7jXZV2GRi9LGlO';
 const VIDEO_COUNT = 5;
-const VIDEO_GAP = 30000;
+const VIDEO_GAP_MIN = 30000;
+const VIDEO_GAP_MAX = 50000;
+const START_DELAY_MAX = 300000;
+
+function randomBetween(min, max) {
+  return Math.floor(min + Math.random() * (max - min));
+}
 
 function decode(value) {
   try { return decodeURIComponent(String(value || '')); } catch (_) { return String(value || ''); }
@@ -240,7 +247,7 @@ export default async function (ctx) {
         messages.push(`视频 ${i}/5：${errorText(e)}`);
         break;
       }
-      if (i < VIDEO_COUNT) await sleep(VIDEO_GAP);
+      if (i < VIDEO_COUNT) await sleep(randomBetween(VIDEO_GAP_MIN, VIDEO_GAP_MAX));
     }
     messages.push(`视频合计：成功 ${videoOK}/5，+${videoCoins.toFixed(4)} Coins`);
 
@@ -257,6 +264,11 @@ export default async function (ctx) {
   }
 
   async function task() {
+    const delay = randomBetween(0, START_DELAY_MAX);
+    if (delay > 0) await sleep(delay);
+    const startedAt = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const startText = `${pad(startedAt.getHours())}:${pad(startedAt.getMinutes())}:${pad(startedAt.getSeconds())}`;
     const store = load();
     const ids = Object.keys(store);
     if (!ids.length) { notify('需要重新获取 CK', '打开「我的」页，等待余额加载完成'); return; }
@@ -265,9 +277,9 @@ export default async function (ctx) {
       const account = store[ids[i]];
       try { output.push(await execute(ids[i], account, store)); }
       catch (e) { output.push(`${account.label || ids[i]}\n失败：${errorText(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
-      if (i + 1 < ids.length) await sleep(3000);
+      if (i + 1 < ids.length) await sleep(randomBetween(3000, 8000));
     }
-    notify(`执行完成（${ids.length} 个账号）`, output.join('\n——————\n'));
+    notify(`执行完成（${ids.length} 个账号）`, `实际开始：${startText}（随机延迟 ${Math.round(delay / 1000)} 秒）\n${output.join('\n——————\n')}`);
   }
 
   if (ctx.response) {

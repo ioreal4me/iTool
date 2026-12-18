@@ -34,7 +34,7 @@ scriptings:
       env:
         APP: PingMe
         POLICY: "{{{POLICY}}}"
-      timeout: 300
+      timeout: 900
 
 mitm:
   hostnames:
