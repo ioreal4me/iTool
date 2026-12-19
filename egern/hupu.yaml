@@ -37,13 +37,16 @@ body_rewrites:
       filter: '.data.list |= map(select(.cate_id != -99))'
   - response_jq:
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/lego/data'
-      filter: '.data.cards |= map(select(.code != "multiIcon"))'
+      filter: '.data.cards |= map(select(.code != "multiIcon" and .code != "subscribe"))'
   - response_jq:
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplbffapi/device/v1/nav/content'
       filter: '.result.components |= map(select(.order != 5))'
   - response_jq:
       match: '(?i)^https://bbs\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/tab/cardModule'
       filter: '.data = {}'
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bplcommentapi/bpl/user/score/userspace/score/v2/detail'
+      filter: 'del(.data.subscribeModuleList)'
 
 map_locals:
   - match: '(?i)^https?://goblin\.hupu\.com/\d+/[\d.]+/interfaceAd/getOther/'
