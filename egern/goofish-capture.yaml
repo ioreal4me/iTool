@@ -1,0 +1,32 @@
+name: 闲鱼抓包v1
+description: 抓包时强制闲鱼接口返回 gzip，方便查看明文。
+icon: https://raw.githubusercontent.com/ioreal4me/icon/main/goofish.png
+
+header_rewrites:
+  - replace:
+      match: '^https?://(acs|g-acs)\.m\.goofish\.com/'
+      name: Accept-Encoding
+      value: gzip
+      type: request
+  - delete:
+      match: '^https?://(acs|g-acs)\.m\.goofish\.com/'
+      name: Sec-Available-Dictionary
+      type: request
+  - delete:
+      match: '^https?://(acs|g-acs)\.m\.goofish\.com/'
+      name: Available-Dictionary
+      type: request
+  - replace:
+      match: '/amdc/mobileDispatch'
+      name: Accept-Encoding
+      value: gzip
+      type: request
+  - delete:
+      match: '/amdc/mobileDispatch'
+      name: Sec-Available-Dictionary
+      type: request
+
+mitm:
+  hostnames:
+    - acs.m.goofish.com
+    - g-acs.m.goofish.com
