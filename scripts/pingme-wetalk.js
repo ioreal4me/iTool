@@ -200,6 +200,30 @@ export default async function (ctx) {
     return obj.result !== undefined ? obj.result : obj;
   }
 
+  function isConnectionError(e) {
+    return !e.code && /failed|connection|ssl|tls|timeout|timed out/i.test(errorText(e));
+  }
+
+  function shortError(e) {
+    return isConnectionError(e) ? '连接错误（SSL/网络）' : errorText(e);
+  }
+
+  async function requestWithRetry(account, path, extra) {
+    try {
+      return { result: await request(account, path, extra), recovered: '' };
+    } catch (e) {
+      if (!isConnectionError(e)) throw e;
+    }
+    await sleep(randomBetween(5000, 10000));
+    try {
+      return { result: await request(account, path, extra), recovered: '连接错误，重试成功' };
+    } catch (e) {
+      if (!isConnectionError(e) || account.policy === 'DIRECT') throw e;
+    }
+    account.policy = 'DIRECT';
+    return { result: await request(account, path, extra), recovered: '连接错误，改直连成功' };
+  }
+
   async function balance(id, account, store) {
     const current = account.policy || policyArg;
     account.policy = current;
@@ -209,7 +233,7 @@ export default async function (ctx) {
       save(store);
       return result;
     } catch (e) {
-      const connectionError = !e.code && /failed|connection|ssl|tls|timeout|timed out/i.test(errorText(e));
+      const connectionError = isConnectionError(e);
       if ((e.code !== 100008 && !connectionError) || current === 'DIRECT') throw e;
       account.policy = 'DIRECT';
       const directResult = await request(account, 'queryBalanceAndBonus');
@@ -227,9 +251,9 @@ export default async function (ctx) {
     messages.push(`余额：${before.balance} Coins`);
     if (before.isallowcheckin) {
       try {
-        const result = await request(account, 'checkIn');
-        messages.push(`签到：成功，+${amount(result, before.checkinbonus)} Coins`);
-      } catch (e) { messages.push(`签到：${errorText(e)}`); }
+        const { result, recovered } = await requestWithRetry(account, 'checkIn');
+        messages.push(`签到：成功，+${amount(result, before.checkinbonus)} Coins${recovered ? `（${recovered}）` : ''}`);
+      } catch (e) { messages.push(`签到：${shortError(e)}`); }
     } else messages.push(`签到：${before.notallowcheckinreason || '今日已完成'}`);
 
     let videoOK = 0;
@@ -238,13 +262,13 @@ export default async function (ctx) {
       messages.push(`视频：${before.notallowvideobonusreason || '当前不可领取，跳过无效请求'}`);
     } else for (let i = 1; i <= VIDEO_COUNT; i++) {
       try {
-        const result = await request(account, 'videoBonus');
+        const { result, recovered } = await requestWithRetry(account, 'videoBonus');
         const coins = Number(amount(result, before.videobonus)) || 0;
         videoOK++;
         videoCoins += coins;
-        messages.push(`视频 ${i}/5：+${coins} Coins`);
+        messages.push(`视频 ${i}/5：+${coins} Coins${recovered ? `（${recovered}）` : ''}`);
       } catch (e) {
-        messages.push(`视频 ${i}/5：${errorText(e)}`);
+        messages.push(`视频 ${i}/5：${shortError(e)}`);
         break;
       }
       if (i < VIDEO_COUNT) await sleep(randomBetween(VIDEO_GAP_MIN, VIDEO_GAP_MAX));
@@ -253,11 +277,11 @@ export default async function (ctx) {
 
     const code = ctx.storage.get(app.inviterKey) || '';
     if (before.canSetInviter && code) {
-      try { await request(account, 'setInviter', { inviteCode: code }); messages.push('邀请码：回填成功'); }
-      catch (e) { messages.push(`邀请码：${errorText(e)}`); }
+      try { await requestWithRetry(account, 'setInviter', { inviteCode: code }); messages.push('邀请码：回填成功'); }
+      catch (e) { messages.push(`邀请码：${shortError(e)}`); }
     }
 
-    const after = await request(account, 'queryBalanceAndBonus');
+    const { result: after } = await requestWithRetry(account, 'queryBalanceAndBonus');
     const delta = Number(after.balance) - Number(before.balance);
     messages.push(`最新余额：${after.balance} Coins（${delta >= 0 ? '+' : ''}${delta.toFixed(4)}）`);
     return `${label}\n${messages.join('\n')}`;
@@ -276,7 +300,7 @@ export default async function (ctx) {
     for (let i = 0; i < ids.length; i++) {
       const account = store[ids[i]];
       try { output.push(await execute(ids[i], account, store)); }
-      catch (e) { output.push(`${account.label || ids[i]}\n失败：${errorText(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
+      catch (e) { output.push(`${account.label || ids[i]}\n失败：${shortError(e)}\n请冷启动 App 并重新进入「我的」页更新 CK`); }
       if (i + 1 < ids.length) await sleep(randomBetween(3000, 8000));
     }
     notify(`执行完成（${ids.length} 个账号）`, `实际开始：${startText}（随机延迟 ${Math.round(delay / 1000)} 秒）\n${output.join('\n——————\n')}`);
