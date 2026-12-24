@@ -108,4 +108,3 @@ mitm:
     - goblin.hupu.com
     - match-api.hupu.com
     - themis.hupu.com
-    - '*.hupu.com'
