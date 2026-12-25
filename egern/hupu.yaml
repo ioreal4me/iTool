@@ -93,6 +93,10 @@ body_rewrites:
       match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/search/(all|v2/suggest)'
       filter: '.result |= map(select(.type != "aiWorkshop"))'
 
+  - response_jq:
+      match: '(?i)^https://games\.mobileapi\.hupu\.com/\d/\d\.\d\.\d+/bbsallapi/bubbles/queryLatest'
+      filter: '.data = null'
+
 map_locals:
   - match: '(?i)^https?://goblin\.hupu\.com/\d+/[\d.]+/interfaceAd/getOther/'
     status_code: 200
